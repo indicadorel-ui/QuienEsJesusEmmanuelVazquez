@@ -1,622 +1,662 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Especialista en Análisis de Datos & Estrategia</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts inspirados en ConcordW00 Medium (Semi-bold corporativo) y Light -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <!-- FontAwesome para iconos limpios -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        navy900: '#0b1329',
-                        navy800: '#111c3a',
-                        gold600: '#c5a059',
-                        gold500: '#d4af37',
-                        slate50: '#f8fafc',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            font-weight: 300;
-        }
-        h1, h2, h3, h4, h5, h6, .font-heading {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-        }
-        .light-custom {
-            font-weight: 300;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Perfil profesional de Jesús Emmanuel Vázquez: inteligencia estratégica, análisis de datos, estadística aplicada y evaluación.">
+<title>Jesús Emmanuel Vázquez | Inteligencia Estratégica y Análisis de Datos</title>
+
+<script>
+  try {
+    if (localStorage.getItem('jv-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        heading: ['Montserrat', 'sans-serif']
+      },
+      colors: {
+        navy900: '#0b1329',
+        navy800: '#111c3a',
+        gold600: '#c5a059',
+        gold500: '#d4af37',
+        slate50: '#f8fafc'
+      }
+    }
+  }
+};
+</script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; font-weight: 300; }
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+  .light-custom { font-weight: 300; }
+  .section-heading { letter-spacing: -.025em; }
+  .accent-line { width: 3rem; height: 3px; background: #c5a059; border-radius: 99px; }
+  .card-hover { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .card-hover:hover { transform: translateY(-3px); }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    background-color: #f1f5f9;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    color: #334155;
+  }
+  .dark .skill-chip {
+    background-color: rgba(51, 65, 85, 0.7);
+    color: #e2e8f0;
+  }
+
+  .filter-btn.active {
+    background-color: #c5a059;
+    color: #ffffff;
+    border-color: #c5a059;
+  }
+
+  @media print {
+    header, #toast, .no-print, footer .no-print { display: none !important; }
+    body { background: white !important; color: #172033 !important; }
+    main { max-width: 100% !important; padding: 0 !important; }
+    section { break-inside: avoid; margin-bottom: 2rem !important; }
+    .bg-white, .dark\:bg-navy800, .dark\:bg-navy900 { background: white !important; }
+    .text-white, .dark\:text-white, .dark\:text-slate-100 { color: #172033 !important; }
+    .shadow-sm, .shadow-xl { box-shadow: none !important; }
+    #portfolio-grid a { break-inside: avoid; }
+  }
+</style>
 </head>
+
 <body class="bg-slate-50 dark:bg-navy900 text-slate-800 dark:text-slate-100 antialiased selection:bg-gold600 selection:text-white transition-colors duration-300">
 
-    <!-- Notificación flotante personalizada (Toast) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy900 dark:bg-gold600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 border border-gold600/30">
-        <i class="fa-solid fa-circle-check text-gold500 dark:text-white"></i>
-        <span id="toast-message" class="text-sm font-medium">Información copiada al portapapeles</span>
+<div id="toast" role="status" aria-live="polite"
+     class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-navy900 dark:bg-gold600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 border border-gold600/30">
+  <i class="fa-solid fa-circle-check text-gold500 dark:text-white"></i>
+  <span id="toast-message" class="text-sm font-medium">Información copiada al portapapeles</span>
+</div>
+
+<header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-navy900/90 border-b border-slate-200 dark:border-slate-800 transition-colors no-print">
+  <div class="max-w-7xl mx-auto px-6 min-h-20 flex items-center justify-between gap-4 py-3">
+    <a href="#inicio" class="flex items-center space-x-3 flex-shrink-0" aria-label="Ir al inicio">
+      <div class="w-10 h-10 rounded-xl bg-navy900 dark:bg-gold600 text-white flex items-center justify-center font-heading font-bold">JV</div>
+      <div>
+        <p class="font-heading font-bold text-sm text-slate-900 dark:text-white leading-tight">JESÚS EMMANUEL VÁZQUEZ</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Inteligencia estratégica</p>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-x-5 text-xs font-medium text-slate-600 dark:text-slate-300" aria-label="Navegación principal">
+      <a href="#perfil" class="hover:text-gold600 transition-colors">Perfil</a>
+      <a href="#especializacion" class="hover:text-gold600 transition-colors">Especialización</a>
+      <a href="#experiencia" class="hover:text-gold600 transition-colors">Experiencia</a>
+      <a href="#competencias" class="hover:text-gold600 transition-colors">Competencias</a>
+      <a href="#portafolio" class="hover:text-gold600 transition-colors">Portafolio</a>
+      <a href="#formacion" class="hover:text-gold600 transition-colors">Formación</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button onclick="copyContactInfo()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-gold600 hover:border-gold600 transition-colors" aria-label="Copiar datos de contacto" title="Copiar contacto">
+        <i class="fa-regular fa-copy"></i>
+      </button>
+      <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-gold600 hover:border-gold600 transition-colors" aria-label="Cambiar tema" title="Cambiar tema">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+      </button>
+      <button onclick="window.print()" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-gold600 hover:border-gold600 transition-colors" aria-label="Imprimir o guardar como PDF" title="Imprimir / Guardar PDF">
+        <i class="fa-solid fa-print"></i>
+      </button>
+      <button id="menu-toggle" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-gold600 hover:border-gold600 transition-colors" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <nav id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy900 px-6 py-4 space-y-2 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Navegación móvil">
+    <a href="#perfil" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Perfil</a>
+    <a href="#especializacion" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Especialización</a>
+    <a href="#experiencia" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Experiencia</a>
+    <a href="#competencias" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Competencias</a>
+    <a href="#portafolio" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Portafolio</a>
+    <a href="#formacion" onclick="closeMobileMenu()" class="block py-1.5 hover:text-gold600">Formación</a>
+    <button onclick="closeMobileMenu(); window.print();" class="sm:hidden flex items-center gap-2 py-1.5 text-slate-600 dark:text-slate-300 hover:text-gold600">
+      <i class="fa-solid fa-print"></i> Imprimir / Guardar PDF
+    </button>
+  </nav>
+</header>
+
+<main id="inicio" class="max-w-7xl mx-auto px-6 pt-12 md:pt-16 pb-8 space-y-20">
+
+  <!-- Presentación -->
+  <section class="relative overflow-hidden rounded-[2rem] bg-navy900 text-white p-8 md:p-14 shadow-xl">
+    <div class="absolute -right-16 -top-20 w-80 h-80 rounded-full border-[35px] border-white/5 pointer-events-none"></div>
+    <div class="absolute right-24 -bottom-36 w-80 h-80 rounded-full border-[1px] border-gold600/30 pointer-events-none"></div>
+    <div class="relative z-10 max-w-4xl">
+      <span class="inline-flex items-center gap-2 text-gold500 text-xs uppercase tracking-[.22em] font-semibold mb-6">
+        <span class="w-8 h-px bg-gold500"></span> Perfil profesional
+      </span>
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-heading font-bold leading-tight mb-5">JESÚS EMMANUEL VÁZQUEZ</h1>
+      <p class="text-xl md:text-2xl text-slate-200 font-light leading-relaxed max-w-3xl">
+        Inteligencia Estratégica <span class="text-gold500">|</span> Análisis de Datos y Evaluación
+      </p>
+      <div class="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 mt-9 text-sm text-slate-300">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-gold500"></i> Durango, México</span>
+        <a href="mailto:indicadorel@gmail.com" class="flex items-center gap-3 hover:text-white transition-colors"><i class="fa-regular fa-envelope text-gold500"></i> indicadorel@gmail.com</a>
+        <a href="tel:+526182958258" class="flex items-center gap-3 hover:text-white transition-colors"><i class="fa-solid fa-phone text-gold500"></i> 618 295 8258</a>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-9 no-print">
+        <a href="#portafolio" class="inline-flex items-center gap-2 bg-gold600 hover:bg-gold500 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors">Ver portafolio <i class="fa-solid fa-arrow-down"></i></a>
+        <button onclick="copyContactInfo()" class="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors"><i class="fa-regular fa-copy"></i> Copiar contacto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perfil profesional -->
+  <section id="perfil" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-7">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-user-tie"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Perfil profesional</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Análisis, interpretación y dirección de proyectos</p>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 md:p-9 shadow-sm">
+      <div class="accent-line mb-6"></div>
+      <div class="max-w-5xl space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed light-custom">
+        <p>Profesional especializado en análisis de datos e inteligencia estratégica, con experiencia en el desarrollo de estudios cuantitativos y proyectos orientados a fortalecer la toma de decisiones.</p>
+        <p>He participado en proyectos de análisis electoral, opinión pública, consultoría política y estudios socioeconómicos, tanto en el ámbito nacional como internacional. Mi trabajo integra el procesamiento y análisis de información, la interpretación de resultados estadísticos y la elaboración de productos analíticos y visualizaciones para comunicar hallazgos relevantes.</p>
+        <p>Cuento con formación profesional en Ingeniería Industrial con especialización en Gestión Integral de la Calidad, certificación Six Sigma Black Belt y formación de posgrado en Estadística Aplicada, actualmente en curso.</p>
+        <p>Asimismo, tengo más de siete años de experiencia en la dirección y gestión de proyectos institucionales, con responsabilidad sobre la administración de recursos y el cumplimiento de resultados.</p>
+        <p>Mi perfil combina capacidad analítica, orientación a resultados y experiencia en la conducción de proyectos que requieren transformar información en conocimiento útil para la toma de decisiones.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-7 border-t border-slate-100 dark:border-slate-700">
+        <div><p class="text-2xl font-heading font-bold text-gold600">+7 años</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dirección y gestión de proyectos</p></div>
+        <div><p class="text-2xl font-heading font-bold text-gold600">Six Sigma</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Certificación Black Belt</p></div>
+        <div><p class="text-2xl font-heading font-bold text-gold600">Maestría</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Estadística Aplicada · En curso</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de especialización -->
+  <section id="especializacion" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-crosshairs"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Áreas de especialización</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Campos de análisis y aplicación profesional</p>
+      </div>
     </div>
 
-    <!-- Barra de Navegación Superior -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-navy900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-navy900 dark:bg-gold600 text-white flex items-center justify-center font-heading font-bold tracking-wider text-lg shadow-md">
-                    AD
-                </div>
-                <div>
-                    <span class="block text-sm font-heading font-bold tracking-tight text-slate-900 dark:text-white">Ing. Análisis de Datos</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400 light-custom">Estrategia & Estadística</span>
-                </div>
-            </div>
-            
-            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-600 dark:text-slate-300">
-                <a href="#resumen" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Resumen</a>
-                <a href="#experiencia" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Experiencia</a>
-                <a href="#habilidades" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Habilidades</a>
-                <a href="#portafolio" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Portafolio (51 Proyectos)</a>
-                <a href="#medios" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Medios</a>
-                <a href="#formacion" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Formación</a>
-            </nav>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-chart-line"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Estadística aplicada</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Análisis exploratorio, inferencia estadística, correlación y técnicas de modelación.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-database"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Ciencia y análisis de datos</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Procesamiento, limpieza, integración y análisis de conjuntos de datos.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-chess"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Inteligencia estratégica</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Identificación de tendencias, análisis de escenarios e información para decidir.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-check-to-slot"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Opinión pública y análisis electoral</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Encuestas, comportamiento electoral, estimaciones y análisis territorial.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-landmark"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Evaluación de políticas públicas</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Análisis socioeconómico y territorial para estudiar problemas públicos.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Geoestadística y análisis espacial</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Interpretación y representación territorial de fenómenos sociales, económicos y políticos.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-chart-pie"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Visualización de datos</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Gráficos, mapas, tableros y productos de comunicación analítica.</p>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover">
+        <div class="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-diagram-project"></i></div>
+        <h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Dirección de proyectos</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Gestión de recursos, seguimiento de actividades y responsabilidad sobre resultados institucionales.</p>
+      </article>
+    </div>
+  </section>
 
-            <div class="flex items-center space-x-3">
-                <button onclick="toggleDarkMode()" aria-label="Cambiar Tema" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:inline text-gold500"></i>
-                </button>
-                <button onclick="copyContactInfo()" class="bg-navy900 dark:bg-gold600 hover:bg-navy800 dark:hover:bg-gold500 text-white text-sm px-4 py-2 rounded-xl transition-all shadow-sm flex items-center space-x-2">
-                    <i class="fa-regular fa-copy"></i>
-                    <span class="hidden sm:inline">Contacto</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-white to-slate-100 dark:from-navy900 dark:to-navy800 border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center space-x-2 bg-gold600/10 text-gold600 dark:text-gold500 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 border border-gold600/20">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Ingeniería & Data Scientist</span>
-                </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
-                    Optimización estratégica basada en <span class="text-gold600 dark:text-gold500">estadística aplicada y datos</span>.
-                </h1>
-                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 light-custom mb-8 leading-relaxed">
-                    Especialista en la aplicación de modelos estadísticos y analítica avanzada para campañas electorales, políticas públicas y mejora de procesos.
-                </p>
-
-                <!-- Datos de Contacto directos -->
-                <div class="flex flex-wrap gap-4 mb-10 text-sm">
-                    <a href="mailto:indicadorel@gmail.com" class="bg-white dark:bg-navy800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl flex items-center space-x-2 hover:border-gold600 transition-all shadow-sm">
-                        <i class="fa-regular fa-envelope text-gold600 dark:text-gold500"></i>
-                        <span>indicadorel@gmail.com</span>
-                    </a>
-                    <a href="tel:6182958258" class="bg-white dark:bg-navy800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl flex items-center space-x-2 hover:border-gold600 transition-all shadow-sm">
-                        <i class="fa-solid fa-phone text-gold600 dark:text-gold500"></i>
-                        <span>618 2 95 82 58</span>
-                    </a>
-                </div>
-
-                <div class="flex flex-wrap gap-4 text-sm">
-                    <a href="#portafolio" class="bg-gold600 hover:bg-gold500 text-navy900 font-bold px-6 py-3 rounded-xl transition-all shadow-lg shadow-gold600/20 flex items-center space-x-2">
-                        <i class="fa-solid fa-folder-open"></i>
-                        <span>Explorar Portafolio</span>
-                    </a>
-                    <a href="#experiencia" class="bg-white dark:bg-navy800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium px-6 py-3 rounded-xl transition-all flex items-center space-x-2">
-                        <span>Ver Experiencia</span>
-                        <i class="fa-solid fa-arrow-down-long text-gold600 dark:text-gold500"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contenido Principal -->
-    <main class="max-w-7xl mx-auto px-6 py-16 space-y-24">
-
-        <!-- 1. Resumen Ejecutivo -->
-        <section id="resumen" class="scroll-mt-28">
-            <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 lg:p-12 shadow-sm">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">Resumen Ejecutivo</h2>
-                </div>
-                <p class="text-lg text-slate-700 dark:text-slate-300 light-custom leading-relaxed">
-                    Profesionista con sólida especialización en la aplicación de estadística avanzada y análisis de datos para la estrategia política, la evaluación de políticas públicas y la mejora continua de procesos. Amplia trayectoria como analista cuantitativo en campañas electorales (presidenciales y estatales) y proyectos de consultoría internacional. Experto certificado en metodologías <strong class="font-semibold text-slate-900 dark:text-white">Six Sigma Black Belt</strong>, análisis demoscópico, modelación estadística y desarrollo de modelos mediante lenguajes de programación como Python y R.
-                </p>
-            </div>
-        </section>
-
-       
-<!-- 2. Experiencia Clave en Estrategia -->
-<section id="experiencia" class="scroll-mt-28">
-    <div class="flex items-center space-x-3 mb-10">
-        <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-chess" aria-hidden="true"></i>
-        </div>
-        <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">
-            Experiencia Clave en Estrategia basada en Datos
-        </h2>
+  <!-- Experiencia -->
+  <section id="experiencia" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-briefcase"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Experiencia profesional</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Gestión institucional, análisis electoral y consultoría</p>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Card 1: Consultoría Internacional -->
-        <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-start mb-4">
-                    <span class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Consultoría Internacional
-                    </span>
-                    <i class="fa-solid fa-globe text-slate-400" aria-hidden="true"></i>
-                </div>
-
-                <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">
-                    Gobernanza y Poder
-                </h3>
-
-                <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                    Participación como analista en proyectos de estrategia electoral y consultoría política, mediante el diseño, procesamiento y análisis de mediciones de opinión pública en plataformas digitales.
-                </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                <i class="fa-solid fa-handshake mr-2" aria-hidden="true"></i>
-                Consultora Internacional
-            </div>
+    <div class="relative ml-3 md:ml-5 border-l-2 border-gold600/30 pl-7 md:pl-10 space-y-7">
+      <article class="relative bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+        <span class="absolute -left-[2.15rem] md:-left-[2.65rem] top-8 w-4 h-4 rounded-full bg-gold600 ring-4 ring-slate-50 dark:ring-navy900"></span>
+        <div class="flex flex-wrap justify-between gap-3 mb-3">
+          <span class="text-xs uppercase tracking-wider font-semibold text-gold600 dark:text-gold500">Más de siete años de experiencia</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Dirección institucional</span>
         </div>
+        <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white mb-2">Dirección y gestión de proyectos institucionales</h3>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Experiencia en la conducción de proyectos institucionales con responsabilidad directa sobre la gestión de recursos y el cumplimiento de objetivos y resultados. Comprende la coordinación de actividades, el seguimiento de compromisos y la atención de responsabilidades asociadas a la ejecución de proyectos.</p>
+      </article>
 
-        <!-- Card 2: Campañas Presidenciales -->
-        <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-start mb-4">
-                    <span class="bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Campaña Presidencial
-                    </span>
-                    <i class="fa-solid fa-flag text-slate-400" aria-hidden="true"></i>
-                </div>
+      <article class="relative bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+        <span class="absolute -left-[2.15rem] md:-left-[2.65rem] top-8 w-4 h-4 rounded-full bg-gold600 ring-4 ring-slate-50 dark:ring-navy900"></span>
+        <span class="text-xs uppercase tracking-wider font-semibold text-gold600 dark:text-gold500">Consultoría internacional · Análisis estratégico</span>
+        <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white mt-2 mb-2">Gobernanza y Poder</h3>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Participación en proyectos de consultoría política y estrategia electoral mediante el análisis de información cuantitativa y mediciones de opinión pública en entornos digitales. Colaboración en el procesamiento e interpretación de información para identificar tendencias, caracterizar conversaciones públicas y generar insumos analíticos para proyectos estratégicos.</p>
+      </article>
 
-                <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">
-                    Campañas Presidenciales (Ecuador)
-                </h3>
+      <article class="relative bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+        <span class="absolute -left-[2.15rem] md:-left-[2.65rem] top-8 w-4 h-4 rounded-full bg-gold600 ring-4 ring-slate-50 dark:ring-navy900"></span>
+        <span class="text-xs uppercase tracking-wider font-semibold text-gold600 dark:text-gold500">Análisis electoral y estadístico</span>
+        <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white mt-2 mb-2">Análisis de campañas presidenciales — Ecuador</h3>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Participación en proyectos de análisis electoral a escala nacional, mediante el estudio de información estadística y resultados electorales para identificar patrones de comportamiento, tendencias y escenarios de competencia.</p>
+      </article>
 
-                <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                    Aplicación de modelos estadísticos avanzados y análisis de datos electorales para la toma de decisiones estratégicas de alto nivel a escala nacional.
-                </p>
-            </div>
+      <article class="relative bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+        <span class="absolute -left-[2.15rem] md:-left-[2.65rem] top-8 w-4 h-4 rounded-full bg-gold600 ring-4 ring-slate-50 dark:ring-navy900"></span>
+        <span class="text-xs uppercase tracking-wider font-semibold text-gold600 dark:text-gold500">Opinión pública y análisis electoral</span>
+        <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white mt-2 mb-2">Análisis de campañas estatales — México</h3>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Participación en proyectos de análisis de encuestas y resultados electorales en procesos estatales. Trabajo orientado a interpretar tendencias, estudiar el comportamiento territorial del voto y generar información para la toma de decisiones estratégicas.</p>
+      </article>
 
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                <i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>
-                Nivel Presidencial • Ecuador
-            </div>
-        </div>
-
-        <!-- Card 3: Campañas Estatales -->
-        <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-start mb-4">
-                    <span class="bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Campaña Estatal
-                    </span>
-                    <i class="fa-solid fa-chart-pie text-slate-400" aria-hidden="true"></i>
-                </div>
-
-                <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">
-                    Campañas Políticas Estatales (México)
-                </h3>
-
-                <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                    Interpretación e implementación de encuestas, análisis de tendencias y procesamiento de datos para la definición de rutas críticas en procesos electorales estatales.
-                </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                <i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>
-                Durango, México
-            </div>
-        </div>
-
-        <!-- Card 4: Social Listening -->
-        <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-start mb-4">
-                    <span class="bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Medios & Comunicación
-                    </span>
-                    <i class="fa-solid fa-tv text-slate-400" aria-hidden="true"></i>
-                </div>
-
-                <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">
-                    Social Listening
-                </h3>
-
-                <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                    Aplicación de análisis cuantitativo del mensaje en plataformas digitales y redes sociales para medir impacto, retención y tendencias de la opinión pública en medios de comunicación.
-                </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                <i class="fa-solid fa-signal mr-2" aria-hidden="true"></i>
-                Análisis Cuantitativo de Medios
-            </div>
-        </div>
-
+      <article class="relative bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+        <span class="absolute -left-[2.15rem] md:-left-[2.65rem] top-8 w-4 h-4 rounded-full bg-gold600 ring-4 ring-slate-50 dark:ring-navy900"></span>
+        <span class="text-xs uppercase tracking-wider font-semibold text-gold600 dark:text-gold500">Análisis cuantitativo de información digital</span>
+        <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white mt-2 mb-2">Análisis de medios y Social Listening</h3>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Desarrollo de análisis de conversaciones y contenidos en plataformas digitales y redes sociales. Aplicación de técnicas de clasificación, análisis temático y medición de tendencias para estudiar la evolución de la opinión pública y el comportamiento de las audiencias.</p>
+      </article>
     </div>
-</section>
+  </section>
 
+  <!-- Competencias técnicas -->
+  <section id="competencias" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-laptop-code"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Competencias técnicas</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Herramientas, software y metodologías</p>
+      </div>
+    </div>
 
-        <!-- 3. Habilidades Clave y Conocimientos Estadísticos -->
-        <section id="habilidades" class="scroll-mt-28">
-            <div class="flex items-center space-x-3 mb-10">
-                <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-brain"></i>
-                </div>
-                <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">Habilidades Clave y Conocimientos Estadísticos</h2>
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 shadow-sm">
+        <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i class="fa-solid fa-code"></i></div><h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white">Programación y análisis de datos</h3></div>
+        <div class="flex flex-wrap gap-2 mb-4"><span class="skill-chip">Python</span><span class="skill-chip">R</span></div>
+        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5"><li>Procesamiento y transformación de datos.</li><li>Análisis estadístico y automatización de tareas analíticas.</li></ul>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 shadow-sm">
+        <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></div><h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white">Software estadístico</h3></div>
+        <div class="flex flex-wrap gap-2"><span class="skill-chip">Minitab</span><span class="skill-chip">SPSS</span><span class="skill-chip">XLSTAT</span></div>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 shadow-sm">
+        <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-chart-column"></i></div><h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white">Análisis y visualización</h3></div>
+        <div class="flex flex-wrap gap-2 mb-4"><span class="skill-chip">Flourish</span><span class="skill-chip">Datawrapper</span><span class="skill-chip">RAWGraphs</span></div>
+        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5"><li>Visualización de información estadística y territorial.</li><li>Elaboración de mapas y representaciones gráficas.</li></ul>
+      </article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 shadow-sm">
+        <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-gears"></i></div><h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white">Metodologías</h3></div>
+        <div class="flex flex-wrap gap-2"><span class="skill-chip">Six Sigma</span><span class="skill-chip">Mejora continua</span><span class="skill-chip">Análisis de procesos</span><span class="skill-chip">Análisis cuantitativo</span><span class="skill-chip">Modelación y clasificación de datos</span></div>
+      </article>
+    </div>
+  </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Skill 1 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Programación & Modelado</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                        Dominio avanzado de lenguajes <strong>Python</strong> y <strong>R</strong> para limpieza, modelado predictivo, automatización y análisis estadístico masivo.
-                    </p>
-                </div>
+  <!-- Portafolio -->
+  <section id="portafolio" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-diagram-project"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Portafolio de proyectos y producción analítica</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Líneas de trabajo documentadas y publicaciones seleccionadas</p>
+      </div>
+    </div>
 
-                <!-- Skill 2 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-calculator"></i>
-                    </div>
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Software Estadístico</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                        Manejo profesional de <strong>Minitab</strong>, <strong>SPSS</strong> y <strong>XLStat</strong> para contrastes de hipótesis, diseño de experimentos y estadística inferencial.
-                    </p>
-                </div>
+    <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 md:p-9 shadow-sm mb-5">
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-5xl">Desarrollo de estudios y ejercicios de análisis cuantitativo sobre fenómenos electorales, sociales, económicos y territoriales. Las líneas de trabajo documentadas comprenden:</p>
+    </div>
 
-                <!-- Skill 3 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Visualización & Storytelling</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                        Creación de gráficos dinámicos e interactivos mediante <strong>DataWrapper</strong>, <strong>Flourish</strong> y <strong>RawGraphs</strong> para la comunicación estratégica de resultados.
-                    </p>
-                </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-earth-americas"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Estudios electorales comparados</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Análisis estadístico de resultados electorales en México, Chile, Argentina, Ecuador, Honduras, España y Estados Unidos.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-object-group"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Modelación y clasificación</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Modelación y clasificación de información electoral mediante técnicas de agrupamiento.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-comments"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Opinión pública digital</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Análisis de opinión pública y conversaciones digitales.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-shield-halved"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Fenómenos sociales</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Estudios de incidencia delictiva y otros fenómenos sociales.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-map"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Análisis territorial</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Análisis territorial y representación geoespacial de indicadores.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-chart-area"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Tendencias y audiencias</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Estudios de tendencias y comportamiento de audiencias.</p></article>
+      <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm card-hover md:col-span-2 lg:col-span-3"><div class="text-gold600 text-xl mb-4"><i class="fa-solid fa-chart-pie"></i></div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-2">Comunicación y visualización analítica</h3><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Visualización de información mediante herramientas especializadas para facilitar la interpretación y comunicación de hallazgos.</p></article>
+    </div>
 
-                <!-- Skill 4 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Six Sigma Black Belt</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                        Certificación Black Belt en gestión de calidad. Implementación de metodologías Lean Six Sigma y establecimiento de KPI's críticos para medición de procesos.
-                    </p>
-                </div>
-
-                <!-- Skill 5 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm md:col-span-2">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-map-location-dot"></i>
-                    </div>
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Información Geo-estadística</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm leading-relaxed">
-                        Entrenamiento especializado en gestión y mapeo de información geo-estadística avalado por el <strong>INEGI</strong>, permitiendo análisis territoriales y demográficos de alta precisión.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Portafolio Interactivo con los 51 Proyectos -->
-        <section id="portafolio" class="scroll-mt-28">
-            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-diagram-project"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">Portafolio de Análisis & Trabajos</h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 light-custom">Colección completa de 51 estudios estadísticos, electorales y de opinión.</p>
-                    </div>
-                </div>
-
-                <!-- Barra de Búsqueda y Filtros -->
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                        <input type="text" id="searchInput" oninput="filterPortfolio()" placeholder="Buscar proyecto (ej. Durango, AMLO, INEGI...)" class="bg-white dark:bg-navy800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 pl-10 pr-4 py-2 rounded-xl text-sm focus:outline-none focus:border-gold600 w-full sm:w-72 shadow-sm">
-                    </div>
-                    <select id="categoryFilter" onchange="filterPortfolio()" class="bg-white dark:bg-navy800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-gold600 shadow-sm">
-                        <option value="all">Todas las plataformas</option>
-                        <option value="x.com">X (Twitter)</option>
-                        <option value="flourish">Flourish (Visualizaciones)</option>
-                        <option value="oem.com.mx">El Sol de Durango / OEM</option>
-                        <option value="ceonline.com.mx">Campaign & Elections</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Grid de Proyectos Generados Dinámicamente (54 elementos) -->
-            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Se llena mediante Script -->
-            </div>
-        </section>
-
-        <!-- 5. Medios y Columnas -->
-        <section id="medios" class="scroll-mt-28">
-            <div class="flex items-center space-x-3 mb-10">
-                <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-newspaper"></i>
-                </div>
-                <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">Medios y Columnas</h2>
-            </div>
-
-            <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 lg:p-10 shadow-sm space-y-8">
-                <div class="border-b border-slate-100 dark:border-slate-700 pb-6">
-                    <h3 class="text-lg font-heading font-bold text-slate-900 dark:text-white mb-2">Colaborador en Medios Nacionales e Internacionales</h3>
-                    <p class="text-slate-600 dark:text-slate-300 light-custom text-sm">
-                        Artículos de opinión y menciones como especialista destacado en estadística aplicada al ámbito electoral y financiero.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-slate-50 dark:bg-navy900/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-6">
-                        <div class="text-gold600 dark:text-gold500 font-heading font-bold mb-1">El Financiero</div>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-xs">Menciones como especialista en estadística electoral y financiera.</p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-navy900/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-6">
-                        <div class="text-gold600 dark:text-gold500 font-heading font-bold mb-1">Campaign and Elections</div>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-xs">Artículos y análisis sobre estrategia política y consultoría electoral.</p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-navy900/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-6">
-                        <div class="text-gold600 dark:text-gold500 font-heading font-bold mb-1">El Sol de Durango</div>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-xs">Columnista recurrente sobre análisis de datos, estadística y entorno social.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Formación y Capacitación -->
-        <section id="formacion" class="scroll-mt-28">
-            <div class="flex items-center space-x-3 mb-10">
-                <div class="w-10 h-10 rounded-xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h2 class="text-2xl font-heading font-bold text-slate-900 dark:text-white">Formación y Capacitación</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Form 1 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm flex items-start space-x-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center flex-shrink-0 text-lg">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <div>
-                        <span class="inline-block bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">En curso</span>
-                        <h3 class="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">Razonamiento Estadístico para el Análisis de Datos</h3>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-sm">Universidad de Columbia • Nueva York</p>
-                    </div>
-                </div>
-
-                <!-- Form 2 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm flex items-start space-x-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center flex-shrink-0 text-lg">
-                        <i class="fa-solid fa-landmark"></i>
-                    </div>
-                    <div>
-                        <span class="inline-block bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">En curso</span>
-                        <h3 class="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">Evaluación de Políticas Públicas</h3>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-sm">Banco Interamericano de Desarrollo (BID)</p>
-                    </div>
-                </div>
-
-                <!-- Form 3 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm flex items-start space-x-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center flex-shrink-0 text-lg">
-                        <i class="fa-solid fa-chalkboard-user"></i>
-                    </div>
-                    <div>
-                        <span class="inline-block bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">En Curso</span>
-                        <h3 class="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">Maestría en Estadística Aplicada</h3>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-sm">Facultad de Ciencias Exactas de la UJED</p>
-                    </div>
-                </div>
-
-                <!-- Form 4 -->
-                <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm flex items-start space-x-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center flex-shrink-0 text-lg">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <div>
-                        <span class="inline-block bg-gold600/10 text-gold600 dark:text-gold500 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">Titulación</span>
-                        <h3 class="text-base font-heading font-bold text-slate-900 dark:text-white mb-1">Ingeniero Industrial en Gestión Integral de la Calidad</h3>
-                        <p class="text-slate-600 dark:text-slate-300 light-custom text-sm">Formación profesional base en mejora continua</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white dark:bg-navy900 border-t border-slate-200 dark:border-slate-800 py-12 mt-24">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 dark:text-slate-400">
-            <p>© 2027 • Especialista en Análisis de Datos. Todos los derechos reservados.</p>
-            <div class="flex items-center space-x-6 mt-4 sm:mt-0">
-                <a href="#resumen" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Ir arriba</a>
-            </div>
+    <!-- Explorador de enlaces del portafolio -->
+    <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 md:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white">Proyectos y análisis publicados</h3>
+          <p id="portfolio-count" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cargando proyectos...</p>
         </div>
-    </footer>
+        <div class="relative w-full md:w-72 no-print">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="portfolio-search" type="search" placeholder="Buscar por tema o título..."
+                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy900 pl-9 pr-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-gold600 transition-colors">
+        </div>
+      </div>
 
-    <!-- Lógica JavaScript para Portafolio (54 proyectos) y Utilidades -->
-    <script>
-        const portfolioData = [
-            { id: 1, title: "Aumento a la canasta básica en la CDMX", url: "https://x.com/ClickDgo/status/1737311954367070683", platform: "x.com" },
-            { id: 2, title: "Análisis de redes sociales rumbo a la presidencia de México", url: "https://x.com/ClickDgo/status/1678429853035515904", platform: "x.com" },
-            { id: 3, title: "Análisis temático sobre 1,500 opiniones del nuevo logo del PAN", url: "https://x.com/ClickDgo/status/1979684949281423471", platform: "x.com" },
-            { id: 4, title: "Simulación electoral para las elecciones legislativas en Argentina", url: "https://x.com/ClickDgo/status/1979297802669953505", platform: "x.com" },
-            { id: 5, title: "Aplicación del algoritmo K-Prototypes para la vivienda de AirBnb en la CDMX", url: "https://x.com/ClickDgo/status/1977167472286703946", platform: "x.com" },
-            { id: 6, title: "Personas desaparecidas en México", url: "https://x.com/ClickDgo/status/1976797095547093203", platform: "x.com" },
-            { id: 7, title: "Gentrificación en la Colonia Roma de la CDMX", url: "https://x.com/ClickDgo/status/1976490977331445846", platform: "x.com" },
-            { id: 8, title: "Promedio de delitos en México (2015-2025)", url: "https://x.com/ClickDgo/status/1976438954728755279", platform: "x.com" },
-            { id: 9, title: "Análisis temático en Facebook sobre Andrés Manuel López Beltrán", url: "https://x.com/ClickDgo/status/1976360238526980216", platform: "x.com" },
-            { id: 10, title: "Análisis electoral de las elecciones presidenciales de México en 2006", url: "https://x.com/ClickDgo/status/1976105523952095673", platform: "x.com" },
-            { id: 11, title: "Correlación entre voto para MORENA y personas con discapacidad en 2024", url: "https://x.com/ClickDgo/status/1975768655968325947", platform: "x.com" },
-            { id: 12, title: "Correlación entre participación electoral y voto hacia MORENA en 2024", url: "https://x.com/ClickDgo/status/1975739986688483827", platform: "x.com" },
-            { id: 13, title: "Aplicación del algoritmo de clasificación K-Means en los resultados electorales de Veracruz en 2025", url: "https://x.com/ClickDgo/status/1975739986688483827", platform: "x.com" },
-            { id: 14, title: "Heatmap correlativo entre delitos de alto impacto durante el sexenio de Claudia Sheinbaum", url: "https://x.com/ClickDgo/status/1975342856807326188", platform: "x.com" },
-            { id: 15, title: "Coropleta de la incidencia delictiva en México", url: "https://x.com/ClickDgo/status/1974955962672062772", platform: "x.com" },
-            { id: 16, title: "MORENA versus PAN en regiones urbanas durante la elección de 2024", url: "https://x.com/ClickDgo/status/1974317081777877493", platform: "x.com" },
-            { id: 17, title: "MORENA y su base de apoyo", url: "https://x.com/ClickDgo/status/1974256484742533325", platform: "x.com" },
-            { id: 19, title: "Voto hacia MC en la capital de Durango durante las elecciones de 2025", url: "https://x.com/ClickDgo/status/1965547507943137304", platform: "x.com" },
-            { id: 20, title: "Análisis de tendencias electorales", url: "https://x.com/ClickDgo/status/1960106761697853770", platform: "x.com" },
-            { id: 21, title: "Tendencias de narcomenudeo en México", url: "https://x.com/ClickDgo/status/1953535369602883780", platform: "x.com" },
-            { id: 22, title: "Viaje a Japón por parte del hijo de AMLO", url: "https://x.com/ClickDgo/status/1951087448576200880", platform: "x.com" },
-            { id: 23, title: "Nivel de aprobación de Gobernadores en México durante junio de 2025", url: "https://x.com/ClickDgo/status/1948813562803356007", platform: "x.com" },
-            { id: 24, title: "Análisis cualitativo para la cantante Belinda", url: "https://x.com/ClickDgo/status/1947102261970100240", platform: "x.com" },
-            { id: 26, title: "Aplicación del índice de Jacquard", url: "https://x.com/ClickDgo/status/1943531693450657872", platform: "x.com" },
-            { id: 27, title: "Mapeo de interés partidista en Google Trends", url: "https://x.com/ClickDgo/status/1935868245271105791", platform: "x.com" },
-            { id: 28, title: "Coropleta del crecimiento de MC en Durango", url: "https://x.com/ClickDgo/status/1932489744555934189", platform: "x.com" },
-            { id: 29, title: "Anatomía del electorado brasileño", url: "https://x.com/GobernanzaPoder/status/1932252858394767864", platform: "x.com" },
-            { id: 30, title: "Elaboración de estudio digital nacional sobre la elección de la Suprema Corte", url: "https://x.com/GobernanzaPoder/status/1927552421913403511", platform: "x.com" },
-            { id: 31, title: "Tendencias electorales rumbo a las elecciones de alcalde de Durango", url: "https://x.com/ClickDgo/status/1925689264689365456", platform: "x.com" },
-            { id: 32, title: "Estimación para el día 26 de mayo durante las elecciones para alcalde de Durango", url: "https://x.com/ClickDgo/status/1926068512906211596", platform: "x.com" },
-            { id: 33, title: "Fuga morenista de votos durante las elecciones para alcalde de Durango", url: "https://x.com/ClickDgo/status/1926823820716818437", platform: "x.com" },
-            { id: 34, title: "La guerra de encuestas electorales (1era parte)", url: "https://oem.com.mx/elsoldedurango/analisis/la-guerra-deencuestas-electorales-en-la-capital-de-durango-primera-parte-22224614", platform: "oem.com.mx" },
-            { id: 35, title: "La guerra de encuestas electorales (2da parte)", url: "https://oem.com.mx/elsoldedurango/analisis/la-guerra-deencuestas-electorales-en-la-capital-de-durango-segunda-parte-22258653", platform: "oem.com.mx" },
-            { id: 36, title: "15 insights sobre las elecciones presidenciales en Estados Unidos", url: "https://ceonline.com.mx/post/15-insightssobre-elecciones-presidenciales-en-estados-unidos/", platform: "ceonline.com.mx" },
-            { id: 37, title: "Máximos y mínimos de votación en México", url: "https://flourish-userpreview.com/19156821/DSkgpv_FCxXcGxfGpeiRf3AlFZewR8k9LiOujI03t5GusCm-v9FXsXxhXRN4JRmb/", platform: "flourish" },
-            { id: 38, title: "Reestructuración del voto durante la segunda vuelta en Ecuador", url: "https://flourish-userpreview.com/19171974/SL_E7A4uNx_3DjeERkqxNMhI7B8_tc6E3W9-MPORWTfjSBA5AP9l5g5PiebdD5Ap/", platform: "flourish" },
-            { id: 39, title: "Búsquedas en Google México", url: "https://flourish-userpreview.com/19131946/SCi2k9veLuQHgu4sm9NUyn2vQycX5LlaGZZQ9BkucFJLg3R5i94G_sm3sj1pAcS2/", platform: "flourish" },
-            { id: 40, title: "Comparativa de preferencias entre candidatos", url: "https://flourish-userpreview.com/15977531/m7FDRZiVGSZWGOM9Xwqx1Ky4cXgp03_6JpDpqupPGSfXmcEh_4Q32sYo5AvUTWJe/", platform: "flourish" },
-            { id: 41, title: "Clasificación de notas sobre AMLO en Google", url: "https://flourish-userpreview.com/15413316/i88DnFcnuCxLvWg5XpZ3j24eHU6MgNNQq4hAgKs8jrPZil9pz0nZBwnZ1IkmDIYq/", platform: "flourish" },
-            { id: 42, title: "Mapa en 3D de los resultados de las elecciones presidenciales de Argentina", url: "https://flourish-userpreview.com/15857379/fGQomPASreUeCRHNEX1a60KgYoKrEqt8VBQTyTUhThEdcaWINE7ENZwuVhAwyHR/", platform: "flourish" },
-            { id: 43, title: "Notas relacionadas con AMLO por mes", url: "https://flourish-userpreview.com/15413452/138Hsb3pG1zIfz1YhGn8XZBtXnoMsg_yi7S2G0-9ME7Cvif0L_zr88tcaYh1-EIi/", platform: "flourish" },
-            { id: 44, title: "Clasificación de encuestas en las elecciones de Estados Unidos", url: "https://flourish-userpreview.com/20099801/j3Vvdl20NuyWJNl_mhgRfLXTcuuidZrODEXhaJ1o0kstPHahL30TK_WcZ4eB0yqK/", platform: "flourish" },
-            { id: 45, title: "Agregador de encuestas", url: "https://flourish-user-preview.com/16009674/zO2fOVo03o9AevHlCwwP74uPmHk-SeL5PfBj-IxhJZVtOrOGivjxTHGiBL5OV5d/", platform: "flourish" },
-            { id: 47, title: "Resultados electorales en Ecuador 2023", url: "https://x.com/ClickDgo/status/1828506411074023487", platform: "x.com" },
-            { id: 48, title: "Dispersión del voto presidencial en México", url: "https://flourish-userpreview.com/19242195/wEQgVPkVXzeTDPEBDVUYx054uL2aitOtIcOhZ73dNyEfNJsGvkFwyoY7tRrOqB-S/", platform: "flourish" },
-            { id: 49, title: "Redes neuronales en AirBnb (Nueva York)", url: "https://x.com/ClickDgo/status/1871046451721322988/", platform: "x.com" },
-            { id: 50, title: "Comparativa de encuestas según los medios estadounidenses entre Donald Trump y Kamala Harris", url: "https://x.com/ClickDgo/status/1853568470169895075", platform: "x.com" },
-            { id: 51, title: "Segunda causa de fallecimientos en México", url: "https://x.com/ClickDgo/status/1872498741888139277", platform: "x.com" },
-            { id: 52, title: "Grafos aplicados a la incidencia delictiva", url: "https://x.com/ClickDgo/status/1838349108408369217", platform: "x.com" },
-            { id: 53, title: "Elecciones en Venezuela, parroquias ganadas por candidato durante la elección de 2024", url: "https://flourishuserpreview.com/21104330/uLUAj5lLZwJ7QuzriytG5xA3eWsr4Lmd9bfIlLAEoRX1lJBYMZd_ZoPuuFmuCbC-", platform: "flourish" },
-            { id: 54, title: "Votación según tipo de casilla", url: "https://x.com/ClickDgo/status/1828954066015170655", platform: "x.com" }
-        ];
+      <div class="flex flex-wrap gap-2 mb-6 no-print" role="group" aria-label="Filtrar proyectos por plataforma">
+        <button data-platform="all" class="filter-btn active px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-gold600 transition-colors">Todos</button>
+        <button data-platform="x.com" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-gold600 transition-colors">X (Twitter)</button>
+        <button data-platform="oem.com.mx" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-gold600 transition-colors">El Sol de Durango</button>
+        <button data-platform="ceonline.com.mx" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-gold600 transition-colors">Campaigns &amp; Elections</button>
+      </div>
 
-        function renderPortfolio(items) {
-            const grid = document.getElementById('portfolioGrid');
-            grid.innerHTML = '';
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-            if (items.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400">
-                        <i class="fa-solid fa-folder-open text-4xl mb-3 text-gold600"></i>
-                        <p>No se encontraron proyectos que coincidan con la búsqueda.</p>
-                    </div>
-                `;
-                return;
-            }
+      <p id="portfolio-empty" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-10">
+        No se encontraron proyectos que coincidan con tu búsqueda.
+      </p>
+    </div>
+  </section>
 
-            items.forEach(item => {
-                let badgeColor = 'bg-blue-500/10 text-blue-600 dark:text-blue-400';
-                let icon = 'fa-solid fa-link';
-                if (item.platform === 'x.com') {
-                    badgeColor = 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
-                    icon = 'fa-brands fa-x-twitter';
-                } else if (item.platform === 'flourish') {
-                    badgeColor = 'bg-purple-500/10 text-purple-600 dark:text-purple-400';
-                    icon = 'fa-solid fa-chart-pie';
-                } else if (item.platform === 'oem.com.mx' || item.platform === 'ceonline.com.mx') {
-                    badgeColor = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
-                    icon = 'fa-solid fa-newspaper';
-                }
+  <!-- Publicaciones -->
+  <section id="medios" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-newspaper"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Publicaciones y presencia en medios</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Asuntos públicos, opinión pública y procesos electorales</p>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 md:p-9 shadow-sm">
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">Participación y referencias en espacios de análisis y comunicación relacionados con asuntos públicos, opinión pública y procesos electorales.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 flex items-center gap-4"><div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white flex items-center justify-center"><i class="fa-solid fa-newspaper"></i></div><span class="font-heading font-bold text-slate-900 dark:text-white">El Financiero</span></div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 flex items-center gap-4"><div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white flex items-center justify-center"><i class="fa-solid fa-book-open"></i></div><span class="font-heading font-bold text-slate-900 dark:text-white">Campaigns &amp; Elections</span></div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 flex items-center gap-4"><div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white flex items-center justify-center"><i class="fa-solid fa-newspaper"></i></div><span class="font-heading font-bold text-slate-900 dark:text-white">El Sol de Durango</span></div>
+      </div>
+    </div>
+  </section>
 
-                const card = document.createElement('div');
-                card.className = "bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full ${badgeColor}">Proyecto #${item.id}</span>
-                            <i class="${icon} text-slate-400 group-hover:text-gold600 transition-colors"></i>
-                        </div>
-                        <h3 class="text-base font-heading font-bold text-slate-900 dark:text-white mb-4 line-clamp-3">${item.title}</h3>
-                    </div>
-                    <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-slate-400 capitalize">${item.platform.replace('.com.mx','').replace('.com','')}</span>
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-gold600 dark:text-gold500 hover:underline flex items-center space-x-1.5">
-                            <span>Ver fuente</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+  <!-- Competencias profesionales -->
+  <section id="competencias-profesionales" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Competencias profesionales</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Capacidades de gestión, análisis y comunicación</p>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-7 md:p-9 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Dirección y gestión de proyectos.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Pensamiento analítico y resolución de problemas.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Interpretación de información cuantitativa.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Planeación y orientación a resultados.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Gestión de recursos y seguimiento de objetivos.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Comunicación de hallazgos técnicos.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Mejora continua y optimización de procesos.</div>
+        <div class="flex gap-3 text-slate-600 dark:text-slate-300"><i class="fa-solid fa-check text-gold600 mt-1"></i>Elaboración de diagnósticos y análisis estratégicos.</div>
+      </div>
+    </div>
+  </section>
 
-        function filterPortfolio() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const platform = document.getElementById('categoryFilter').value;
+  <!-- Formación -->
+  <section id="formacion" class="scroll-mt-28">
+    <div class="flex items-center gap-4 mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-heading font-bold text-slate-900 dark:text-white section-heading">Formación académica y complementaria</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Estudios, certificaciones y formación especializada</p>
+      </div>
+    </div>
 
-            const filtered = portfolioData.filter(item => {
-                const matchesQuery = item.title.toLowerCase().includes(query) || item.id.toString() === query;
-                const matchesPlatform = platform === 'all' || item.platform === platform;
-                return matchesQuery && matchesPlatform;
-            });
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="space-y-5">
+        <h3 class="font-heading text-sm uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">Formación académica</h3>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-graduation-cap text-lg"></i></div>
+          <div><span class="inline-block bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">En curso · Conclusión prevista: 2027</span><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Maestría en Estadística Aplicada</h3><p class="text-sm text-slate-600 dark:text-slate-300">Facultad de Ciencias Exactas — Universidad Juárez del Estado de Durango (UJED).</p></div>
+        </article>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gold600/10 text-gold600 dark:text-gold500 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-award text-lg"></i></div>
+          <div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Ingeniería Industrial en Gestión Integral de la Calidad</h3><p class="text-sm text-slate-600 dark:text-slate-300">Formación profesional en ingeniería, gestión de calidad y mejora de procesos.</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Institución y año de titulación: por completar.</p></div>
+        </article>
+      </div>
 
-            renderPortfolio(filtered);
-        }
+      <div class="space-y-5">
+        <h3 class="font-heading text-sm uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">Certificaciones y formación complementaria</h3>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-certificate text-lg"></i></div>
+          <div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Six Sigma Black Belt</h3><p class="text-sm text-slate-600 dark:text-slate-300">Certificación en metodologías de mejora de procesos y análisis orientado a la calidad.</p></div>
+        </article>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-university text-lg"></i></div>
+          <div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Razonamiento Estadístico para el Análisis de Datos</h3><p class="text-sm text-slate-600 dark:text-slate-300">Universidad de Columbia · Formación complementaria.</p></div>
+        </article>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-landmark text-lg"></i></div>
+          <div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Evaluación de Políticas Públicas</h3><p class="text-sm text-slate-600 dark:text-slate-300">Banco Interamericano de Desarrollo (BID) · Formación complementaria.</p></div>
+        </article>
+        <article class="bg-white dark:bg-navy800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-sm flex gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-map-location-dot text-lg"></i></div>
+          <div><h3 class="font-heading font-bold text-slate-900 dark:text-white mb-1">Formación en análisis geoestadístico</h3><p class="text-sm text-slate-600 dark:text-slate-300">INEGI · Formación complementaria en herramientas y técnicas de análisis territorial.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        function toggleDarkMode() {
-            document.documentElement.classList.toggle('dark');
-        }
+  <!-- Contacto -->
+  <section class="rounded-[2rem] bg-navy900 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div>
+      <p class="text-gold500 text-xs uppercase tracking-[.2em] font-semibold mb-3">Contacto profesional</p>
+      <h2 class="text-2xl md:text-3xl font-heading font-bold mb-2">Información convertida en decisiones.</h2>
+      <p class="text-slate-300 text-sm">Jesús Emmanuel Vázquez · Durango, México</p>
+    </div>
+    <div class="flex flex-wrap gap-3 no-print">
+      <a href="mailto:indicadorel@gmail.com" class="inline-flex items-center gap-2 bg-gold600 hover:bg-gold500 px-5 py-3 rounded-xl text-sm font-semibold transition-colors"><i class="fa-regular fa-envelope"></i> Enviar correo</a>
+      <a href="tel:+526182958258" class="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 px-5 py-3 rounded-xl text-sm font-semibold transition-colors"><i class="fa-solid fa-phone"></i> Llamar</a>
+    </div>
+  </section>
+</main>
 
-        function copyContactInfo() {
-            const contactText = "Email: indicadorel@gmail.com | Teléfono: 618 2 95 82 58 | Perfil: Especialista en Análisis de Datos y Estrategia.";
-            const dummy = document.createElement('textarea');
-            dummy.value = contactText;
-            document.body.appendChild(dummy);
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
+<footer class="bg-white dark:bg-navy900 border-t border-slate-200 dark:border-slate-800 py-9 mt-12">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-3">
+    <p>© <span id="year"></span> Jesús Emmanuel Vázquez. Todos los derechos reservados.</p>
+    <a href="#inicio" class="hover:text-gold600 dark:hover:text-gold500 transition-colors">Volver al inicio <i class="fa-solid fa-arrow-up ml-1"></i></a>
+  </div>
+</footer>
 
-            const toast = document.getElementById('toast');
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
+<script>
+  const portfolioData = [
+    { id: 1, title: "Aumento a la canasta básica en la CDMX", url: "https://x.com/ClickDgo/status/1737311954367070683", platform: "x.com" },
+    { id: 2, title: "Análisis de redes sociales rumbo a la presidencia de México", url: "https://x.com/ClickDgo/status/1678429853035515904", platform: "x.com" },
+    { id: 3, title: "Análisis temático sobre 1,500 opiniones del nuevo logo del PAN", url: "https://x.com/ClickDgo/status/1979684949281423471", platform: "x.com" },
+    { id: 4, title: "Simulación electoral para las elecciones legislativas en Argentina", url: "https://x.com/ClickDgo/status/1979297802669953505", platform: "x.com" },
+    { id: 5, title: "Aplicación del algoritmo K-Prototypes para la vivienda de AirBnb en la CDMX", url: "https://x.com/ClickDgo/status/1977167472286703946", platform: "x.com" },
+    { id: 6, title: "Personas desaparecidas en México", url: "https://x.com/ClickDgo/status/1976797095547093203", platform: "x.com" },
+    { id: 7, title: "Gentrificación en la Colonia Roma de la CDMX", url: "https://x.com/ClickDgo/status/1976490977331445846", platform: "x.com" },
+    { id: 8, title: "Promedio de delitos en México (2015-2025)", url: "https://x.com/ClickDgo/status/1976438954728755279", platform: "x.com" },
+    { id: 9, title: "Análisis temático en Facebook sobre Andrés Manuel López Beltrán", url: "https://x.com/ClickDgo/status/1976360238526980216", platform: "x.com" },
+    { id: 10, title: "Análisis electoral de las elecciones presidenciales de México en 2006", url: "https://x.com/ClickDgo/status/1976105523952095673", platform: "x.com" },
+    { id: 11, title: "Correlación entre voto para MORENA y personas con discapacidad en 2024", url: "https://x.com/ClickDgo/status/1975768655968325947", platform: "x.com" },
+    { id: 12, title: "Correlación entre participación electoral y voto hacia MORENA en 2024", url: "https://x.com/ClickDgo/status/1975739986688483827", platform: "x.com" },
+    { id: 13, title: "Aplicación del algoritmo de clasificación K-Means en los resultados electorales de Veracruz en 2025", url: "https://x.com/ClickDgo/status/1975739986688483827", platform: "x.com" },
+    { id: 14, title: "Heatmap correlativo entre delitos de alto impacto durante el sexenio de Claudia Sheinbaum", url: "https://x.com/ClickDgo/status/1975342856807326188", platform: "x.com" },
+    { id: 15, title: "Coropleta de la incidencia delictiva en México", url: "https://x.com/ClickDgo/status/1974955962672062772", platform: "x.com" },
+    { id: 16, title: "MORENA versus PAN en regiones urbanas durante la elección de 2024", url: "https://x.com/ClickDgo/status/1974317081777877493", platform: "x.com" },
+    { id: 17, title: "MORENA y su base de apoyo", url: "https://x.com/ClickDgo/status/1974256484742533325", platform: "x.com" },
+    { id: 19, title: "Voto hacia MC en la capital de Durango durante las elecciones de 2025", url: "https://x.com/ClickDgo/status/1965547507943137304", platform: "x.com" },
+    { id: 20, title: "Análisis de tendencias electorales", url: "https://x.com/ClickDgo/status/1960106761697853770", platform: "x.com" },
+    { id: 21, title: "Tendencias de narcomenudeo en México", url: "https://x.com/ClickDgo/status/1953535369602883780", platform: "x.com" },
+    { id: 22, title: "Viaje a Japón por parte del hijo de AMLO", url: "https://x.com/ClickDgo/status/1951087448576200880", platform: "x.com" },
+    { id: 23, title: "Nivel de aprobación de Gobernadores en México durante junio de 2025", url: "https://x.com/ClickDgo/status/1948813562803356007", platform: "x.com" },
+    { id: 24, title: "Análisis cualitativo para la cantante Belinda", url: "https://x.com/ClickDgo/status/1947102261970100240", platform: "x.com" },
+    { id: 26, title: "Aplicación del índice de Jacquard", url: "https://x.com/ClickDgo/status/1943531693450657872", platform: "x.com" },
+    { id: 27, title: "Mapeo de interés partidista en Google Trends", url: "https://x.com/ClickDgo/status/1935868245271105791", platform: "x.com" },
+    { id: 28, title: "Coropleta del crecimiento de MC en Durango", url: "https://x.com/ClickDgo/status/1932489744555934189", platform: "x.com" },
+    { id: 29, title: "Anatomía del electorado brasileño", url: "https://x.com/GobernanzaPoder/status/1932252858394767864", platform: "x.com" },
+    { id: 30, title: "Elaboración de estudio digital nacional sobre la elección de la Suprema Corte", url: "https://x.com/GobernanzaPoder/status/1927552421913403511", platform: "x.com" },
+    { id: 31, title: "Tendencias electorales rumbo a las elecciones de alcalde de Durango", url: "https://x.com/ClickDgo/status/1925689264689365456", platform: "x.com" },
+    { id: 32, title: "Estimación para el día 26 de mayo durante las elecciones para alcalde de Durango", url: "https://x.com/ClickDgo/status/1926068512906211596", platform: "x.com" },
+    { id: 33, title: "Fuga morenista de votos durante las elecciones para alcalde de Durango", url: "https://x.com/ClickDgo/status/1926823820716818437", platform: "x.com" },
+    { id: 34, title: "La guerra de encuestas electorales (1era parte)", url: "https://oem.com.mx/elsoldedurango/analisis/la-guerra-deencuestas-electorales-en-la-capital-de-durango-primera-parte-22224614", platform: "oem.com.mx" },
+    { id: 35, title: "La guerra de encuestas electorales (2da parte)", url: "https://oem.com.mx/elsoldedurango/analisis/la-guerra-deencuestas-electorales-en-la-capital-de-durango-segunda-parte-22258653", platform: "oem.com.mx" },
+    { id: 36, title: "15 insights sobre las elecciones presidenciales en Estados Unidos", url: "https://ceonline.com.mx/post/15-insightssobre-elecciones-presidenciales-en-estados-unidos/", platform: "ceonline.com.mx" },
+    { id: 47, title: "Resultados electorales en Ecuador 2023", url: "https://x.com/ClickDgo/status/1828506411074023487", platform: "x.com" },
+    { id: 49, title: "Redes neuronales en AirBnb (Nueva York)", url: "https://x.com/ClickDgo/status/1871046451721322988/", platform: "x.com" },
+    { id: 50, title: "Comparativa de encuestas según los medios estadounidenses entre Donald Trump y Kamala Harris", url: "https://x.com/ClickDgo/status/1853568470169895075", platform: "x.com" },
+    { id: 51, title: "Segunda causa de fallecimientos en México", url: "https://x.com/ClickDgo/status/1872498741888139277", platform: "x.com" },
+    { id: 52, title: "Grafos aplicados a la incidencia delictiva", url: "https://x.com/ClickDgo/status/1838349108408369217", platform: "x.com" },
+    { id: 54, title: "Votación según tipo de casilla", url: "https://x.com/ClickDgo/status/1828954066015170655", platform: "x.com" }
+  ];
 
-        // Inicializar portafolio al cargar la página
-        window.onload = function() {
-            renderPortfolio(portfolioData);
-        };
-    </script>
+  // Seguridad adicional: excluir cualquier liga que contenga "flourish"
+  const cleanPortfolio = portfolioData.filter(item => !item.url.toLowerCase().includes('flourish'));
+
+  const platformMeta = {
+    'x.com': { label: 'X (Twitter)', icon: 'fa-brands fa-x-twitter', badge: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
+    'oem.com.mx': { label: 'El Sol de Durango', icon: 'fa-solid fa-newspaper', badge: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+    'ceonline.com.mx': { label: 'Campaigns & Elections', icon: 'fa-solid fa-book-open', badge: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' }
+  };
+
+  let activePlatform = 'all';
+  let searchTerm = '';
+
+  function renderPortfolio() {
+    const grid = document.getElementById('portfolio-grid');
+    const empty = document.getElementById('portfolio-empty');
+    const count = document.getElementById('portfolio-count');
+
+    const filtered = cleanPortfolio.filter(item => {
+      const matchesPlatform = activePlatform === 'all' || item.platform === activePlatform;
+      const matchesSearch = item.title.toLowerCase().includes(searchTerm) || item.platform.toLowerCase().includes(searchTerm);
+      return matchesPlatform && matchesSearch;
+    });
+
+    count.textContent = `Mostrando ${filtered.length} de ${cleanPortfolio.length} publicaciones`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    grid.innerHTML = filtered.map(item => {
+      const meta = platformMeta[item.platform] || { label: item.platform, icon: 'fa-solid fa-link', badge: 'bg-slate-100 text-slate-700' };
+      return `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+           class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-navy900/60 p-5 hover:border-gold600 card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${meta.badge}">
+                <i class="${meta.icon}"></i> ${meta.label}
+              </span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-gold600 transition-colors"></i>
+            </div>
+            <h4 class="font-heading font-semibold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-gold600 transition-colors">${item.title}</h4>
+          </div>
+          <span class="mt-4 text-xs font-medium text-gold600 dark:text-gold500">Ver publicación</span>
+        </a>
+      `;
+    }).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activePlatform = btn.dataset.platform;
+      renderPortfolio();
+    });
+  });
+
+  document.getElementById('portfolio-search').addEventListener('input', e => {
+    searchTerm = e.target.value.trim().toLowerCase();
+    renderPortfolio();
+  });
+
+  renderPortfolio();
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('menu-toggle');
+    const isHidden = menu.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  }
+
+  function closeMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('menu-toggle');
+    menu.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('jv-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    } catch (e) {}
+  }
+
+  let toastTimeout;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+  }
+
+  async function copyContactInfo() {
+    const contactText = 'Jesús Emmanuel Vázquez | Inteligencia Estratégica, Análisis de Datos y Evaluación | Durango, México | Correo: indicadorel@gmail.com | Teléfono: 618 295 8258';
+    try {
+      await navigator.clipboard.writeText(contactText);
+      showToast('Datos de contacto copiados');
+    } catch (error) {
+      const field = document.createElement('textarea');
+      field.value = contactText;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+      showToast('Datos de contacto copiados');
+    }
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
